@@ -147,3 +147,31 @@ SELECT * FROM employee WHERE emp_salary > (SELECT AVG(emp_salary) FROM employee 
 40.
 SELECT * FROM employee WHERE emp_salary < (SELECT AVG(emp_salary) FROM employee WHERE dept_id = 1) AND dept_id = 1;
 
+41.
+GRANT SELECT, INSERT, UPDATE ON employee TO user_name;
+
+42.
+REVOKE UPDATE ON employee FROM user_name;
+
+43.
+BEGIN;
+
+UPDATE employee SET emp_salary = emp_salary * 1.10 WHERE dept_id = 1;  
+
+COMMIT;
+
+44.
+BEGIN;
+
+UPDATE employee SET emp_salary = emp_salary * 1.10 WHERE dept_id = 1; 
+
+ROLLBACK;
+
+45.
+BEGIN;
+
+UPDATE employee SET emp_salary = emp_salary * 1.10 WHERE dept_id = 1; 
+SAVEPOINT after_hr_increase;
+UPDATE employee SET emp_salary = emp_salary * 1.05 WHERE dept_id = 2;  
+ROLLBACK TO after_hr_increase;
+COMMIT;
