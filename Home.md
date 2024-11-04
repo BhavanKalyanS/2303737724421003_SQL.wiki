@@ -4,7 +4,7 @@ CREATE TABLE department (
     dept_name VARCHAR(30)
 );
 
-![Screenshot (2)](https://github.com/user-attachments/assets/622d484f-399c-4965-b9fb-d9a718564604)
+![Annotation 2024-11-04 023018](https://github.com/user-attachments/assets/fd793868-f509-4311-85c7-a9a1c499d1a0)
 
 2.
 INSERT INTO department VALUES (1, 'HR');
@@ -12,7 +12,7 @@ INSERT INTO department VALUES (2, 'Finance');
 INSERT INTO department VALUES (3, 'IT');
 INSERT INTO department VALUES (4, 'Sales');
 
-![Screenshot (3)](https://github.com/user-attachments/assets/4392c3ab-7aeb-4feb-a1f3-0b3e72e4f2fb)
+![2](https://github.com/user-attachments/assets/69c19732-1a67-41b3-906b-42bf31a73b4e)
 
 3.
 CREATE TABLE employee (
@@ -23,7 +23,7 @@ CREATE TABLE employee (
     FOREIGN KEY (dept_id) REFERENCES department(dept_id)
 );
 
-![Screenshot (4)](https://github.com/user-attachments/assets/d38efd93-30b3-48af-8090-90529624368d)
+![3](https://github.com/user-attachments/assets/3136179d-ab5a-4cac-963a-600c8a99411d)
 
 4.
 INSERT INTO employee VALUES (1, 'Alice', 85000.00, 1);
@@ -35,11 +35,12 @@ INSERT INTO employee VALUES (6, 'Fiona', 88000.00, 2);
 INSERT INTO employee VALUES (7, 'George', 76000.00, 3);
 INSERT INTO employee VALUES (8, 'Hannah', 99000.00, 4);
 
-![Screenshot (5)](https://github.com/user-attachments/assets/82355ce4-b1ca-477d-b61c-cf81279c9bc2)
+![4](https://github.com/user-attachments/assets/c75a1dcc-744d-4f7e-8b54-c19fe926bdfa)
 
 5.
 SELECT * FROM employee;
 
-![Screenshot (6)](https://github.com/user-attachments/assets/0437f4a4-fa99-42a6-b82b-95741abd3434)
+![5](https://github.com/user-attachments/assets/07cc5072-7726-4745-8465-f31bf91ee005)
+
 
 
