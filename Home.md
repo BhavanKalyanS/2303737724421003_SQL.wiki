@@ -45,47 +45,77 @@ SELECT * FROM employee;
 6.
 SELECT * FROM employee WHERE emp_name = 'Ethan';
 
+![6](https://github.com/user-attachments/assets/fbe9e422-a3f5-485f-af6b-17d1469e491b)
+
 7.
 SELECT * FROM employee WHERE emp_salary > 90000;
+
+![7](https://github.com/user-attachments/assets/9490c900-3485-4508-8b3d-635e40f3a6f5)
 
 8.
 SELECT * FROM employee WHERE dept_id IN (1, 2);
 
+![8](https://github.com/user-attachments/assets/c6d5cbe6-473d-4872-a289-9f32aa767ca5)
+
 9.
 SELECT * FROM employee WHERE dept_id NOT IN (3, 4);
+
+![9](https://github.com/user-attachments/assets/bfd97e81-4cc6-4dc9-acc4-9b7f914694ed)
 
 10.
 SELECT * FROM employee WHERE emp_salary BETWEEN 80000 AND 95000;
 
+![10](https://github.com/user-attachments/assets/306661fb-d87a-4d0e-9e13-ff4f32e61aef)
+
 11.
 SELECT * FROM employee WHERE emp_salary BETWEEN 90000 AND 110000 AND dept_id = 4;
+
+![11](https://github.com/user-attachments/assets/c2a38872-1b53-4808-9299-ebdccd35c835)
 
 12.
 SELECT * FROM employee WHERE emp_name LIKE '%a%';
 
+![12](https://github.com/user-attachments/assets/bef76f41-42dd-4078-8c33-bb694a9b925a)
+
 13.
 SELECT * FROM employee WHERE emp_name NOT LIKE '%o%';
+
+![13](https://github.com/user-attachments/assets/47878a5e-4fe4-437e-b407-0f4013e53ac7)
 
 14.
 SELECT * FROM employee WHERE emp_name LIKE '%n%';
 
+![14](https://github.com/user-attachments/assets/0fb7dd78-fbc5-47be-9257-e02c3170b600)
+
 15.
 SELECT * FROM employee WHERE emp_name LIKE 'A%';
+
+![15](https://github.com/user-attachments/assets/9632bfd2-18d7-4f18-8299-e35efc044a0e)
 
 16.
 UPDATE employee SET emp_salary = emp_salary * 1.10;
 
+![16](https://github.com/user-attachments/assets/8f237e0c-c831-4f5b-820a-b9ec8402f512)
+
 17.
 SELECT * FROM employee LIMIT 5;
+
+![17](https://github.com/user-attachments/assets/2bbb7aeb-e9d1-4cb8-a854-a44d38589836)
 
 18.
 DELETE FROM employee WHERE emp_id = 5;
 
+![18](https://github.com/user-attachments/assets/a63da407-373d-4531-9f74-9b46da8957ec)
+
 19.
 SELECT DISTINCT dept_id FROM employee;
 
+![20](https://github.com/user-attachments/assets/73568925-3c1e-4896-b935-5b497ce5bedb)
+
 20.
 SELECT * FROM employee ORDER BY emp_salary;
+
+![19A](https://github.com/user-attachments/assets/80b5a725-9ace-4d35-82b6-84984e944179)
 
 21.
 SELECT emp_id, emp_name, emp_salary FROM employee ORDER BY emp_salary DESC;
@@ -163,7 +193,7 @@ COMMIT;
 44.
 BEGIN;
 
-UPDATE employee SET emp_salary = emp_salary * 1.10 WHERE dept_id = 1; 
+UPDATE employee SET emp_salary = emp_salary * 2 WHERE dept_id = 1; 
 
 ROLLBACK;
 
