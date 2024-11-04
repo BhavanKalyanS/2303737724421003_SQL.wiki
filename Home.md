@@ -120,14 +120,22 @@ SELECT * FROM employee ORDER BY emp_salary;
 21.
 SELECT emp_id, emp_name, emp_salary FROM employee ORDER BY emp_salary DESC;
 
+![WhatsApp Image 2024-11-04 at 20 02 20 (1)](https://github.com/user-attachments/assets/aaed858c-df25-44b2-89bd-5dc9c2d6cb4f)
+
 22.
 SELECT * FROM employee ORDER BY emp_salary, dept_id;
+
+![WhatsApp Image 2024-11-04 at 20 02 20 (5)](https://github.com/user-attachments/assets/a39c74c3-b1e7-45c8-b099-86c43ecb6db1)
 
 23.
 SELECT * FROM employee WHERE dept_id = 1 ORDER BY emp_salary;
 
+![WhatsApp Image 2024-11-04 at 20 02 20 (3)](https://github.com/user-attachments/assets/eb81aaa3-f2c5-4eee-b691-d932d591a939)
+
 24.
 SELECT * FROM employee ORDER BY emp_salary;
+
+![WhatsApp Image 2024-11-04 at 20 02 20 (4)](https://github.com/user-attachments/assets/d2bbc4f5-e021-460f-b935-d197588e3787)
 
 25.
 SELECT * FROM employee ORDER BY (CASE dept_id WHEN 1 THEN 1 WHEN 2 THEN 2 WHEN 3 THEN 3 WHEN 4 THEN 4 ELSE 10 END);
@@ -138,26 +146,40 @@ SELECT * FROM employee ORDER BY (CASE dept_id WHEN 1 THEN 1 WHEN 2 THEN 2 WHEN 3
 27.
 SELECT COUNT(*) AS employee_count FROM employee;
 
+![WhatsApp Image 2024-11-04 at 20 02 20 (7)](https://github.com/user-attachments/assets/d9f32889-d79f-4943-acdd-545485c2568b)
+
 28.
 SELECT COUNT(*) AS total_hr FROM employee WHERE dept_id = 1;
+
+![WhatsApp Image 2024-11-04 at 20 02 20 (8)](https://github.com/user-attachments/assets/b953e822-5280-41ef-95d9-01148c5c4b91)
 
 29.
 SELECT AVG(emp_salary) AS average_salary FROM employee WHERE dept_id = 1;
 
+![WhatsApp Image 2024-11-04 at 20 02 20 (9)](https://github.com/user-attachments/assets/feb8a75d-6440-42d4-956d-ee8619ba5bbf)
+
 30.
 SELECT SUM(emp_salary) AS total_salary FROM employee WHERE dept_id = 1;
+
 
 31.
 SELECT MAX(emp_salary) AS max_salary FROM employee WHERE dept_id = 1;
 
+![WhatsApp Image 2024-11-04 at 20 02 20 (10)](https://github.com/user-attachments/assets/d31c908d-f44c-4eb1-b9b0-01fe71984cfc)
+
 32.
 SELECT MIN(emp_salary) AS min_salary FROM employee WHERE dept_id = 1;
+
+![WhatsApp Image 2024-11-04 at 20 02 20 (14)](https://github.com/user-attachments/assets/4cb20d59-e31f-4ba9-b30a-3e4c30e73619)
 
 33.
 SELECT * FROM employee WHERE emp_salary > (SELECT AVG(emp_salary) FROM employee);
 
+
 34.
 SELECT * FROM employee WHERE emp_salary < (SELECT AVG(emp_salary) FROM employee);
+
+![WhatsApp Image 2024-11-04 at 20 02 20 (12)](https://github.com/user-attachments/assets/c6c1fcf0-68b0-4b40-ba46-9402011b9c7f)
 
 35.
 SELECT * FROM employee WHERE emp_salary = (SELECT AVG(emp_salary) FROM employee);
@@ -178,26 +200,52 @@ SELECT * FROM employee WHERE emp_salary > (SELECT AVG(emp_salary) FROM employee 
 SELECT * FROM employee WHERE emp_salary < (SELECT AVG(emp_salary) FROM employee WHERE dept_id = 1) AND dept_id = 1;
 
 41.
-GRANT SELECT, INSERT, UPDATE ON employee TO user_name;
+SELECT 
+    e.emp_id,
+    e.emp_name,
+    e.emp_salary,
+    d.dept_name
+FROM 
+    employee e
+INNER JOIN 
+    department d ON e.dept_id = d.dept_id;
+
+![Screenshot (22)](https://github.com/user-attachments/assets/9f543b1d-0cbb-42ed-9089-51403f14648b)
 
 42.
-REVOKE UPDATE ON employee FROM user_name;
+SELECT 
+    e.emp_id,
+    e.emp_name,
+    e.emp_salary,
+    d.dept_name
+FROM 
+    employee e
+LEFT JOIN 
+    department d ON e.dept_id = d.dept_id;
+
+![Screenshot (23)](https://github.com/user-attachments/assets/283c5001-3fbb-4466-a819-da930e210516)
 
 43.
+GRANT SELECT, INSERT, UPDATE ON employee TO user_name;
+
+44.
+REVOKE UPDATE ON employee FROM user_name;
+
+45.
 BEGIN;
 
 UPDATE employee SET emp_salary = emp_salary * 1.10 WHERE dept_id = 1;  
 
 COMMIT;
 
-44.
+46.
 BEGIN;
 
 UPDATE employee SET emp_salary = emp_salary * 2 WHERE dept_id = 1; 
 
 ROLLBACK;
 
-45.
+47.
 BEGIN;
 
 UPDATE employee SET emp_salary = emp_salary * 1.10 WHERE dept_id = 1; 
